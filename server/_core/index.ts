@@ -12,8 +12,12 @@ import resendWebhookRouter from "../routes/resend-webhook";
 import cronRouter from "../routes/cron";
 import sitemapRouter from "../routes/sitemap";
 import socialPreviewRouter from "../routes/social-preview";
+import { aplicarMigrations } from "./migrate";
 
 async function startServer() {
+  // Cria/atualiza as tabelas antes de aceitar requisições.
+  await aplicarMigrations();
+
   const app = express();
   const server = createServer(app);
 
